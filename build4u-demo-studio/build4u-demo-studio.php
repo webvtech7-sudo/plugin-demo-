@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands the contact details and the chosen industry to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.15.2
+ * Version:           1.15.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,11 +15,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.15.2' );
+define( 'B4U_DEMO_VERSION', '1.15.3' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
-define( 'B4U_DEMO_FONTS_URL', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap' );
 
 /*
  * Load the classes defensively. A half-uploaded plugin folder used to mean a
@@ -374,12 +373,11 @@ final class B4U_Demo_Plugin {
 		$css  = B4U_DEMO_URL . 'assets/demo.css?ver=' . B4U_DEMO_VERSION;
 
 		header( 'Content-Type: text/html; charset=utf-8' );
-		header( "Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'" );
+		header( "Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" );
 
 		echo '<!doctype html><html lang="en"><head><meta charset="utf-8">';
 		echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
 		echo '<title>Snapshot #' . esc_html( (string) $pick->id ) . '</title>';
-		echo '<link rel="stylesheet" href="' . esc_url( B4U_DEMO_FONTS_URL ) . '">';
 		echo '<link rel="stylesheet" href="' . esc_url( $css ) . '">';
 		echo '<style>html,body{margin:0;padding:0;background:#0b1017}.b4u-site{border-radius:0;border:0;min-height:100vh}.b4u-site-nav{position:static}</style>';
 		echo '</head><body>' . $html . '</body></html>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitised at write time and again above.
@@ -418,8 +416,7 @@ final class B4U_Demo_Plugin {
 	 * anywhere) but keep them cheap: one CSS file, one JS file, no CDN.
 	 */
 	public function register_assets() {
-		wp_register_style( 'build4u-demo-fonts', B4U_DEMO_FONTS_URL, array(), null );
-		wp_register_style( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.css', array( 'build4u-demo-fonts' ), B4U_DEMO_VERSION );
+		wp_register_style( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.css', array(), B4U_DEMO_VERSION );
 		wp_register_script( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.js', array(), B4U_DEMO_VERSION, true );
 
 		$show = '1' === self::opt( 'show_float' );
