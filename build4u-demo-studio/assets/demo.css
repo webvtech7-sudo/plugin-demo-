@@ -168,34 +168,37 @@
  */
 .b4u-demo-fab {
 	position: fixed;
-	top: 50%;
+	top: 0;
 	right: 0;
-	bottom: auto;
+	bottom: 0;
+	height: fit-content;
+	margin: auto 0;
 	z-index: 9990;
-	transform: translate(0, -50%) rotate(180deg);
+	/* No transform on the tab: a rotated/translated layer loses subpixel text
+	   rendering and lands on fractional pixels, which made the label look
+	   blurry. Centering is done with auto margins instead, and the
+	   bottom-to-top reading comes from the writing mode itself. */
 	writing-mode: vertical-rl;
+	writing-mode: sideways-lr;
 	white-space: nowrap;
 	max-height: calc(100vh - 40px);
 	padding: 16px 13px;
-	/* 10px rounding on the tab's left corners (visual top-left + bottom-left);
-	   the right side stays square, flush with the screen edge. The tab is
-	   rotated 180deg, so the element's right corners render on the visual left. */
-	border-radius: 0 10px 10px 0;
+	/* 10px rounding on the tab's left corners (top-left + bottom-left);
+	   the right side stays square, flush with the screen edge. */
+	border-radius: 10px 0 0 10px;
 	letter-spacing: .01em;
 	transition: none;
-	/* the tab is rotated 180deg, so a positive x offset still lands on its left */
-	box-shadow: 5px 0 20px rgba(16, 24, 40, .18);
+	box-shadow: -5px 0 20px rgba(16, 24, 40, .18);
 }
 
 body.admin-bar .b4u-demo-fab {
-	top: calc(50% + 16px);
-	bottom: auto;
+	translate: 0 16px;
 }
 
 /* no hover state on the tab at all: not a slide, not a lift, not a fade */
 .b4u-demo-fab:hover,
 .b4u-demo-fab:active {
-	transform: translate(0, -50%) rotate(180deg);
+	transform: none;
 	filter: none;
 	transition: none;
 }
@@ -3755,6 +3758,7 @@ body.admin-bar .b4u-demo-fab {
 	body.admin-bar .b4u-demo-fab {
 		top: auto;
 		bottom: 58px;
+		translate: none;
 	}
 
 	.b4u-demo-dialog {
