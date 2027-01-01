@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.15.4' );
+define( 'B4U_DEMO_VERSION', '1.15.5' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -412,14 +412,35 @@ final class B4U_Demo_Plugin {
 	 * --------------------------------------------------------------- */
 
 	/**
-	 * Register assets on every front-end page (the floating button can appear
-	 * anywhere) but keep them cheap: one CSS file, one JS file, no CDN.
+	 * The floating button page: /solutions/website4u/ only.
+	 */
+	private function is_floating_button_page() {
+		if ( ! is_page() ) {
+			return false;
+		}
+		$page = get_queried_object();
+
+		return $page instanceof WP_Post && 'website4u' === $page->post_name;
+	}
+
+	/**
+	 * Whether to show the floating button on this page: enabled in settings
+	 * and on its page.
+	 */
+	private function show_floating_button() {
+		return '1' === self::opt( 'show_float' ) && $this->is_floating_button_page();
+	}
+
+	/**
+	 * Register assets where they are needed (the floating button only appears
+	 * on its page; the shortcode and ?b4u_demo=1 links work anywhere) but keep
+	 * them cheap: one CSS file, one JS file, no CDN.
 	 */
 	public function register_assets() {
 		wp_register_style( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.css', array(), B4U_DEMO_VERSION );
 		wp_register_script( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.js', array(), B4U_DEMO_VERSION, true );
 
-		$show = '1' === self::opt( 'show_float' );
+		$show = $this->show_floating_button();
 
 		// A link from anywhere in the site — /any-page/?b4u_demo=1 — needs the
 		// app on a page that has neither the floating button nor the shortcode.
@@ -504,7 +525,7 @@ final class B4U_Demo_Plugin {
 	 * App shell in the footer: trigger, dialog and the preview overlay.
 	 */
 	public function print_app() {
-		$show = '1' === self::opt( 'show_float' );
+		$show = $this->show_floating_button();
 
 		if ( ! $show && ! $this->enqueued ) {
 			return;
