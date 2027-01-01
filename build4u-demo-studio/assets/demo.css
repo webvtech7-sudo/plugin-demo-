@@ -101,7 +101,7 @@
 	--d-tint: rgba(0, 123, 255, .1);
 	--d-tint-strong: rgba(0, 123, 255, .24);
 
-	font-family: "Inter", sans-serif;
+	font-family: "Inter", sans-serif !important;
 	color: var(--d-text);
 }
 
@@ -116,6 +116,23 @@
 .b4u-demo *::before,
 .b4u-demo *::after {
 	box-sizing: border-box;
+}
+
+/* Font isolation: the host theme's heading/body fonts must never leak into
+   the plugin. Text is Inter, headings are IBM Plex Serif (bundled locally
+   in assets/fonts via the @font-face rules above). */
+.b4u-demo *,
+.b4u-demo *::before,
+.b4u-demo *::after {
+	font-family: "Inter", sans-serif !important;
+}
+
+.b4u-demo .b4u-demo-title,
+.b4u-demo .b4u-demo-thanks-title,
+.b4u-demo .b4u-site h1,
+.b4u-demo .b4u-site h2,
+.b4u-demo .b4u-site h3 {
+	font-family: "IBM Plex Serif", serif !important;
 }
 
 .b4u-demo button {
@@ -288,9 +305,9 @@ body.admin-bar .b4u-demo-fab {
 	stroke-linecap: round;
 }
 
-.b4u-demo-title {
+.b4u-demo .b4u-demo-title {
 	margin: 0 0 8px;
-	font-family: "IBM Plex Serif", serif;
+	font-family: "IBM Plex Serif", serif !important;
 	font-size: clamp(22px, 2.4vw, 28px);
 	line-height: 1.2;
 	font-weight: 800;
@@ -1042,9 +1059,9 @@ body.admin-bar .b4u-demo-fab {
 	stroke-linejoin: round;
 }
 
-.b4u-demo-thanks-title {
+.b4u-demo .b4u-demo-thanks-title {
 	margin: 16px 0 6px;
-	font-family: "IBM Plex Serif", serif;
+	font-family: "IBM Plex Serif", serif !important;
 	font-size: 20px;
 	font-weight: 700;
 	line-height: 1.3;
@@ -1216,7 +1233,7 @@ body.admin-bar .b4u-demo-fab {
 	overflow: hidden;
 	box-shadow: var(--p-shadow);
 	color: var(--p-text);
-	font-family: "Inter", sans-serif;
+	font-family: "Inter", sans-serif !important;
 	line-height: 1.55;
 }
 
@@ -2409,14 +2426,14 @@ body.admin-bar .b4u-demo-fab {
 	margin: 0;
 }
 
-.b4u-site h1,
-.b4u-site h2,
-.b4u-site h3 {
+.b4u-demo .b4u-site h1,
+.b4u-demo .b4u-site h2,
+.b4u-demo .b4u-site h3 {
 	margin: 0;
 	letter-spacing: var(--p-head-tracking);
 	line-height: 1.15;
 	font-weight: var(--p-head-weight);
-	font-family: "IBM Plex Serif", serif;
+	font-family: "IBM Plex Serif", serif !important;
 }
 
 .b4u-site h2 {
