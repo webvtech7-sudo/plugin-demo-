@@ -7,8 +7,8 @@
  */
 
 .b4u-demo {
-	--d-accent: var(--accent, #00d2ff);
-	--d-accent-text: var(--accent-text, #00d2ff);
+	--d-accent: var(--accent, #007BFF);
+	--d-accent-text: var(--accent-text, #007BFF);
 	--d-on-accent: var(--on-accent, #070b14);
 	--d-bg: var(--bg, #070b14);
 	--d-surface: var(--surface, #0d1524);
@@ -20,13 +20,15 @@
 	--d-muted: var(--muted, #94a3b8);
 	--d-track: var(--track, #172338);
 	--d-radius: var(--radius-lg, 22px);
-	--d-font: var(--font-body, "Plus Jakarta Sans", system-ui, sans-serif);
+	--d-font: var(--font-body, "Inter", sans-serif);
+	--d-sans: "Inter", sans-serif;
+	--d-serif: "IBM Plex Serif", serif;
 	--d-mono: var(--font-mono, "Space Grotesk", ui-monospace, monospace);
 	--d-ease: var(--ease, cubic-bezier(.2, .7, .2, 1));
 	--d-shadow: var(--shadow-card, 0 20px 50px -12px rgba(0, 0, 0, .55));
-	--d-glow: var(--glow, 0 0 30px rgba(0, 210, 255, .22));
-	--d-tint: rgba(0, 210, 255, .1);
-	--d-tint-strong: rgba(0, 210, 255, .24);
+	--d-glow: var(--glow, 0 0 30px rgba(0, 123, 255, .22));
+	--d-tint: rgba(0, 123, 255, .1);
+	--d-tint-strong: rgba(0, 123, 255, .24);
 
 	font-family: var(--d-font);
 	color: var(--d-text);
@@ -217,6 +219,7 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-demo-title {
 	margin: 0 0 8px;
+	font-family: var(--d-serif);
 	font-size: clamp(22px, 2.4vw, 28px);
 	line-height: 1.2;
 	font-weight: 800;
@@ -1094,14 +1097,16 @@ body.admin-bar .b4u-demo-fab {
 	--p-text: #ffffff;
 	--p-soft: #cbd5e1;
 	--p-muted: #9fb0c4;
-	--p-accent: #00d2ff;
-	--p-accent-text: #5ee7ff;
+	--p-accent: #007BFF;
+	--p-accent-text: #007BFF;
 	--p-on-accent: #04121a;
-	--p-tint: rgba(0, 210, 255, .1);
-	--p-tint-strong: rgba(0, 210, 255, .24);
+	--p-tint: rgba(0, 123, 255, .1);
+	--p-tint-strong: rgba(0, 123, 255, .24);
 	--p-shadow: 0 22px 50px -18px rgba(0, 0, 0, .5);
-	--p-glow: 0 0 30px rgba(0, 210, 255, .18);
-	--p-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--p-glow: 0 0 30px rgba(0, 123, 255, .18);
+	--p-font: "Inter", sans-serif;
+	--p-sans: "Inter", sans-serif;
+	--p-heading: "IBM Plex Serif", serif;
 	--p-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--p-head-weight: 800;
 	--p-head-tracking: -.02em;
@@ -1176,12 +1181,12 @@ body.admin-bar .b4u-demo-fab {
 	--p-text: #0c1a2b;
 	--p-soft: #28384b;
 	--p-muted: #4f5f73;
-	--p-accent: #2d55f5;
-	--p-accent-text: #2d55f5;
-	--p-on-accent: #ffffff;
-	--p-tint: rgba(45, 85, 245, .1);
-	--p-tint-strong: rgba(45, 85, 245, .26);
-	--p-glow: 0 0 30px rgba(45, 85, 245, .18);
+	--p-accent: #007BFF;
+	--p-accent-text: #007BFF;
+	--p-on-accent: #04121a;
+	--p-tint: rgba(0, 123, 255, .1);
+	--p-tint-strong: rgba(0, 123, 255, .26);
+	--p-glow: 0 0 30px rgba(0, 123, 255, .18);
 	--p-shadow: 0 22px 50px -18px rgba(15, 23, 42, .16);
 }
 
@@ -1302,12 +1307,12 @@ body.admin-bar .b4u-demo-fab {
 	--p-text: #0b1c2e;
 	--p-soft: #25384e;
 	--p-muted: #4d6076;
-	--p-accent: #0369a1;
-	--p-accent-text: #0369a1;
-	--p-on-accent: #ffffff;
-	--p-tint: rgba(3, 105, 161, .1);
-	--p-tint-strong: rgba(3, 105, 161, .26);
-	--p-glow: 0 0 30px rgba(3, 105, 161, .18);
+	--p-accent: #007BFF;
+	--p-accent-text: #007BFF;
+	--p-on-accent: #04121a;
+	--p-tint: rgba(0, 123, 255, .1);
+	--p-tint-strong: rgba(0, 123, 255, .26);
+	--p-glow: 0 0 30px rgba(0, 123, 255, .18);
 	--p-shadow: 0 22px 50px -18px rgba(15, 23, 42, .16);
 }
 
@@ -1356,12 +1361,12 @@ body.admin-bar .b4u-demo-fab {
 	--p-text: #ffffff;
 	--p-soft: #cbd5e1;
 	--p-muted: #9fb0c4;
-	--p-accent: #22d3ee;
-	--p-accent-text: #22d3ee;
+	--p-accent: #007BFF;
+	--p-accent-text: #007BFF;
 	--p-on-accent: #04121a;
-	--p-tint: rgba(34, 211, 238, .1);
-	--p-tint-strong: rgba(34, 211, 238, .26);
-	--p-glow: 0 0 30px rgba(34, 211, 238, .18);
+	--p-tint: rgba(0, 123, 255, .1);
+	--p-tint-strong: rgba(0, 123, 255, .26);
+	--p-glow: 0 0 30px rgba(0, 123, 255, .18);
 	--p-shadow: 0 22px 50px -18px rgba(0, 0, 0, .55);
 }
 
@@ -1428,12 +1433,12 @@ body.admin-bar .b4u-demo-fab {
 	--p-text: #f5f9ff;
 	--p-soft: #cbd9e8;
 	--p-muted: #9db0c6;
-	--p-accent: #6fb3ff;
-	--p-accent-text: #6fb3ff;
+	--p-accent: #007BFF;
+	--p-accent-text: #007BFF;
 	--p-on-accent: #06121f;
-	--p-tint: rgba(111, 179, 255, .1);
-	--p-tint-strong: rgba(111, 179, 255, .26);
-	--p-glow: 0 0 30px rgba(111, 179, 255, .18);
+	--p-tint: rgba(0, 123, 255, .1);
+	--p-tint-strong: rgba(0, 123, 255, .26);
+	--p-glow: 0 0 30px rgba(0, 123, 255, .18);
 	--p-shadow: 0 22px 50px -18px rgba(0, 0, 0, .55);
 }
 
@@ -1476,37 +1481,37 @@ body.admin-bar .b4u-demo-fab {
 /* --------------------------------------------------------- type pairing */
 
 .b4u-site[data-type="serif"] {
-	--p-font: Georgia, "Iowan Old Style", "Times New Roman", "Noto Serif", serif;
+	--p-font: "Inter", sans-serif;
 	--p-head-weight: 700;
 	--p-head-tracking: -.012em;
 }
 
 .b4u-site[data-type="system"] {
-	--p-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--p-font: "Inter", sans-serif;
 	--p-head-tracking: -.025em;
 }
 
 .b4u-site[data-type="mono"] {
-	--p-font: ui-monospace, SFMono-Regular, "Space Grotesk", Menlo, Consolas, monospace;
+	--p-font: "Inter", sans-serif;
 	--p-head-weight: 700;
 	--p-head-tracking: -.04em;
 }
 
 .b4u-site[data-type="editorial"] {
-	--p-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--p-font: "Inter", sans-serif;
 	--p-head-weight: 900;
 	--p-head-tracking: .005em;
 	--p-head-transform: uppercase;
 }
 
 .b4u-site[data-type="humanist"] {
-	--p-font: "Segoe UI", Tahoma, Verdana, "Helvetica Neue", Arial, sans-serif;
+	--p-font: "Inter", sans-serif;
 	--p-head-weight: 800;
 	--p-head-tracking: -.018em;
 }
 
 .b4u-site[data-type="condensed"] {
-	--p-font: "Arial Narrow", "Helvetica Neue", system-ui, Arial, sans-serif;
+	--p-font: "Inter", sans-serif;
 	--p-head-weight: 900;
 	--p-head-tracking: .012em;
 	--p-head-transform: uppercase;
@@ -2340,7 +2345,7 @@ body.admin-bar .b4u-demo-fab {
 	letter-spacing: var(--p-head-tracking);
 	line-height: 1.15;
 	font-weight: var(--p-head-weight);
-	font-family: var(--p-font);
+	font-family: var(--p-heading);
 }
 
 .b4u-site h2 {

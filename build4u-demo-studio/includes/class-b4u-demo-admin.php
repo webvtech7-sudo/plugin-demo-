@@ -37,7 +37,7 @@ final class B4U_Demo_Admin {
 		$last_captcha = (string) get_option( 'b4u_demo_captcha_last_error', '' );
 		?>
 		<h2 style="margin-top:28px;display:flex;align-items:center;gap:10px">
-			<span class="dashicons dashicons-cloud" style="font-size:22px;width:22px;height:22px;color:#0096c7"></span>
+			<span class="dashicons dashicons-cloud" style="font-size:22px;width:22px;height:22px;color:#007BFF"></span>
 			Zoho CRM &amp; reCAPTCHA
 		</h2>
 
@@ -317,7 +317,7 @@ final class B4U_Demo_Admin {
 		?>
 		<div class="wrap" style="max-width:1100px">
 			<h1 style="display:flex;align-items:center;gap:10px">
-				<span class="dashicons dashicons-layout" style="font-size:26px;width:26px;height:26px;color:#0096c7"></span>
+				<span class="dashicons dashicons-layout" style="font-size:26px;width:26px;height:26px;color:#007BFF"></span>
 				Demo Studio
 			</h1>
 			<p style="color:#646970;max-width:720px">
