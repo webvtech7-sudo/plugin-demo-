@@ -177,8 +177,9 @@
 	white-space: nowrap;
 	max-height: calc(100vh - 40px);
 	padding: 16px 13px;
-	/* square tab: no rounding, no movement, no fade — it simply sits there */
-	border-radius: 0;
+	/* 10px rounding on both top corners of the tab. The tab is rotated 180deg,
+	   so its bottom corners are the ones that render at the visual top. */
+	border-radius: 0 0 10px 10px;
 	letter-spacing: .01em;
 	transition: none;
 	/* the tab is rotated 180deg, so a positive x offset still lands on its left */
