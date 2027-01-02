@@ -168,20 +168,23 @@
  */
 .b4u-demo-fab {
 	position: fixed;
-	top: 0;
+	top: 50%;
+	top: 50svh;
 	right: 0;
-	bottom: 0;
-	height: fit-content;
-	margin: auto 0;
+	/* Centered on a stable svh anchor. The old auto-margin centering
+	   recalculated against the viewport height on every scroll frame, and
+	   on phones the browser chrome hiding/showing keeps resizing that
+	   height — so the tab jittered. svh never changes during scroll, and
+	   translate only shifts the painted layer (no rotation; the
+	   bottom-to-top reading comes from the writing mode), so the label
+	   stays crisp and the tab stays put. */
+	translate: 0 -50%;
 	z-index: 9990;
-	/* No transform on the tab: a rotated/translated layer loses subpixel text
-	   rendering and lands on fractional pixels, which made the label look
-	   blurry. Centering is done with auto margins instead, and the
-	   bottom-to-top reading comes from the writing mode itself. */
 	writing-mode: vertical-rl;
 	writing-mode: sideways-lr;
 	white-space: nowrap;
 	max-height: calc(100vh - 40px);
+	max-height: calc(100svh - 40px);
 	padding: 16px 13px;
 	/* 10px rounding on the tab's left corners (top-left + bottom-left);
 	   the right side stays square, flush with the screen edge. */
@@ -192,7 +195,7 @@
 }
 
 body.admin-bar .b4u-demo-fab {
-	translate: 0 16px;
+	translate: 0 calc(-50% + 16px);
 }
 
 /* no hover state on the tab at all: not a slide, not a lift, not a fade */
