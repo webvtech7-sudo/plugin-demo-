@@ -163,8 +163,8 @@
 /*
  * The trigger is a tab on the right edge, pinned to the middle of the screen —
  * the shape visitors already read as "something is over here" (the same idea
- * as a chat tab). It stays put while the page scrolls, and turns back into the
- * bottom bar on phones, where a vertical tab would fight the thumb.
+ * as a chat tab). It stays put while the page scrolls, at every width: desktop
+ * and phone share this exact same tab, with no bottom-bar override.
  */
 .b4u-demo-fab {
 	position: fixed;
@@ -3733,33 +3733,7 @@ body.admin-bar .b4u-demo-fab {
 }
 
 @media (max-width: 620px) {
-	/* back to the familiar bottom pill — no sideways tab on a phone */
-	.b4u-demo-fab {
-		top: auto;
-		right: 14px;
-		bottom: 14px;
-		padding: 11px 16px;
-		font-size: 12.5px;
-		transform: none;
-		writing-mode: horizontal-tb;
-		max-height: none;
-		border-radius: 0;
-		transition: none;
-		box-shadow: var(--d-glow);
-	}
-
-	.b4u-demo-fab:hover,
-	.b4u-demo-fab:active {
-		transform: none;
-		filter: none;
-		transition: none;
-	}
-
-	body.admin-bar .b4u-demo-fab {
-		top: auto;
-		bottom: 58px;
-		translate: none;
-	}
+	/* The right-edge sticky tab stays exactly as on desktop at this width. */
 
 	.b4u-demo-dialog {
 		padding: 24px 18px;
@@ -4160,17 +4134,7 @@ body.admin-bar .b4u-demo-fab {
 		display: none;
 	}
 
-	.b4u-demo-fab {
-		top: auto;
-		left: 12px;
-		right: 12px;
-		bottom: 12px;
-		justify-content: center;
-		transform: none;
-		writing-mode: horizontal-tb;
-		border-radius: 0;
-		transition: none;
-	}
+	/* The right-edge sticky tab stays exactly as on desktop at this width. */
 
 	.b4u-demo-dialog {
 		width: 100%;
