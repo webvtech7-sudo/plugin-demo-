@@ -536,10 +536,12 @@ final class B4U_Demo_Plugin {
 		?>
 		<div class="b4u-demo">
 			<?php if ( $show ) : ?>
-				<button type="button" class="b4u-demo-fab" data-b4u-demo-open aria-haspopup="dialog" aria-controls="b4u-demo-dialog">
-					<span class="b4u-demo-fab-dot" aria-hidden="true"></span>
-					<span><?php echo esc_html( self::opt( 'button_label' ) ); ?></span>
-				</button>
+				<div class="b4u-demo-fab-wrap">
+					<button type="button" class="b4u-demo-fab" data-b4u-demo-open aria-haspopup="dialog" aria-controls="b4u-demo-dialog">
+						<span class="b4u-demo-fab-dot" aria-hidden="true"></span>
+						<span><?php echo esc_html( self::opt( 'button_label' ) ); ?></span>
+					</button>
+				</div>
 			<?php endif; ?>
 
 			<div class="b4u-demo-scrim" data-b4u-demo-scrim hidden></div>

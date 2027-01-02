@@ -165,26 +165,29 @@
  * the shape visitors already read as "something is over here" (the same idea
  * as a chat tab). It stays put while the page scrolls, at every width: desktop
  * and phone share this exact same tab, with no bottom-bar override.
+ *
+ * The wrapper is a full-height flex strip on the right edge, so the button
+ * centers with plain flexbox — no viewport units, no translate/transform.
+ * That keeps the tab showing correctly on every device, including older
+ * iOS Safari, where svh units and the translate property misbehave.
  */
-.b4u-demo-fab {
+.b4u-demo-fab-wrap {
 	position: fixed;
-	top: 50%;
-	top: 50svh;
+	top: 0;
 	right: 0;
-	/* Centered on a stable svh anchor. The old auto-margin centering
-	   recalculated against the viewport height on every scroll frame, and
-	   on phones the browser chrome hiding/showing keeps resizing that
-	   height — so the tab jittered. svh never changes during scroll, and
-	   translate only shifts the painted layer (no rotation; the
-	   bottom-to-top reading comes from the writing mode), so the label
-	   stays crisp and the tab stays put. */
-	translate: 0 -50%;
+	bottom: 0;
+	display: flex;
+	align-items: center;
 	z-index: 9990;
+	pointer-events: none;
+}
+
+.b4u-demo-fab {
+	pointer-events: auto;
 	writing-mode: vertical-rl;
 	writing-mode: sideways-lr;
 	white-space: nowrap;
 	max-height: calc(100vh - 40px);
-	max-height: calc(100svh - 40px);
 	padding: 16px 13px;
 	/* 10px rounding on the tab's left corners (top-left + bottom-left);
 	   the right side stays square, flush with the screen edge. */
@@ -195,7 +198,7 @@
 }
 
 body.admin-bar .b4u-demo-fab {
-	translate: 0 calc(-50% + 16px);
+	translate: 0 16px;
 }
 
 /* no hover state on the tab at all: not a slide, not a lift, not a fade */
